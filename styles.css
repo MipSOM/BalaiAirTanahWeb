@@ -1,0 +1,93 @@
+:root {
+  --ink: #112b40;
+  --dark: #0c273a;
+  --paper: #f8f8f3;
+  --accent: #ffc348;
+  --line: #d9ddd8;
+  --pad: clamp(22px, 5.5vw, 88px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+.js-motion .reveal {
+  opacity: 0;
+  transition: transform 1s var(--ease),
+    opacity .85s ease;
+  transition-delay: var(--delay, 0s);
+  transform: translateY(45px);
+}
+
+.js-motion .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes dialogin {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, :before, :after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .js-motion .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .about-copy {
+    padding: 35px var(--pad);
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.nav-dropdown[open] > summary .nav-caret {
+  transform: rotate(180deg);
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: -16px;
+}
+
+.nav-dropdown > .nav-menu, .nav-submenu > .nav-menu {
+  display: none;
+}
+
+.nav-dropdown[open] > .nav-menu, .nav-submenu[open] > .nav-menu {
+  display: grid;
+}
+
+.nav-submenu > .nav-menu {
+  margin-left: 5px;
+  top: 0;
+  left: 100%;
+}
+
+.nav-submenu[open] > summary .nav-caret {
+  transform: rotate(90deg);
+}
+
+.nav-dropdown:last-of-type > .nav-menu {
+  left: auto;
+  right: -16px;
+}
+
+.nav-dropdown:last-of-type .nav-submenu > .nav-menu {
+  margin-left: 0;
+  margin-right: 5px;
+  left: auto;
+  right: 100%;
+}

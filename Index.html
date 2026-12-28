@@ -1,0 +1,500 @@
+﻿<!doctype html>
+<html lang="id" class="scroll-smooth scroll-pt-[76px] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden max-[600px]:[--pad:21px]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Balai Air Tanah — Air untuk masa depan</title>
+    <link rel="stylesheet" href="tailwind.css" />
+  </head>
+  <body
+    data-theme="bat"
+    class="m-0 overflow-x-clip bg-[var(--paper)] text-[var(--ink)] [-webkit-font-smoothing:antialiased] font-[Helvetica_Neue,Arial,sans-serif] [&.locked]:overflow-hidden [&_button]:cursor-pointer focus:outline-none [&_button:focus-visible]:outline-[3px] [&_button:focus-visible]:outline-[var(--accent)] [&_button:focus-visible]:outline-offset-1 [&_a:focus-visible]:outline-[3px] [&_a:focus-visible]:outline-[var(--accent)] [&_a:focus-visible]:outline-offset-1 [&_input:focus-visible]:outline-[3px] [&_input:focus-visible]:outline-[var(--accent)] [&_input:focus-visible]:outline-offset-1"
+  >
+    <div
+      class="intro absolute inset-0 z-[100] block invisible overflow-hidden bg-transparent opacity-100 pointer-events-none [clip-path:none] transition-none [&.active]:visible [&.active]:pointer-events-auto [&.out]:[clip-path:inset(0_0_100%_0)] [&.out]:[transition:visibility]"
+      id="intro"
+      aria-hidden="true"
+    >
+      <div class="intro-bg absolute inset-0 z-0 bg-white opacity-100 pointer-events-none transition-[opacity] duration-[1400ms] ease-[cubic-bezier(0.4,0,0.2,1)] [.circle-reveal_&]:opacity-0 [.circle-reveal_&]:!transition-none"></div>
+      <div
+        class="intro-loader absolute left-1/2 top-[38%] z-[2] w-3 h-8 origin-center [transition:left_.75s_cubic-bezier(.4,0,.2,1),top_.75s_cubic-bezier(.4,0,.2,1),width_.75s_cubic-bezier(.4,0,.2,1),height_.75s_cubic-bezier(.4,0,.2,1),transform_.75s_cubic-bezier(.4,0,.2,1),opacity_.3s] [transform:translate(-50%,-50%)] [.circle-travel_&]:[transform:translate(-50%,-50%)_rotate(90deg)] [.circles-out_&]:opacity-0"
+        aria-hidden="true"
+      >
+        <span class="absolute top-0 left-0 w-3 h-3 rounded-full bg-[var(--accent)] [transition:left_.75s_cubic-bezier(.4,0,.2,1),top_.75s_cubic-bezier(.4,0,.2,1),width_.75s_cubic-bezier(.4,0,.2,1),height_.75s_cubic-bezier(.4,0,.2,1),border-radius_.75s_cubic-bezier(.4,0,.2,1)]"></span
+        ><span class="absolute top-auto bottom-0 left-0 w-3 h-3 rounded-full bg-[var(--accent)] [transition:left_.75s_cubic-bezier(.4,0,.2,1),top_.75s_cubic-bezier(.4,0,.2,1),width_.75s_cubic-bezier(.4,0,.2,1),height_.75s_cubic-bezier(.4,0,.2,1),border-radius_.75s_cubic-bezier(.4,0,.2,1)]"></span>
+      </div>
+      <div
+        class="opening-copy absolute left-1/2 top-1/2 z-[3] w-[var(--target-w,min(90vw,760px))] -translate-x-1/2 -translate-y-1/2 text-center [transition:left_1.4s_cubic-bezier(.4,0,.2,1),top_1.4s_cubic-bezier(.4,0,.2,1),width_1.4s_cubic-bezier(.4,0,.2,1)] [.travel_&]:left-[var(--target-x,50%)] [.travel_&]:top-[var(--target-y,50%)]"
+        aria-hidden="true"
+      >
+        <p class="opening-title m-0 mx-auto text-[clamp(35px,5.2vw,70px)] leading-none tracking-[-0.065em] text-[var(--dark)] max-[600px]:text-[clamp(34px,9vw,45px)]">
+          <span class="block overflow-hidden mb-[-0.09em] pb-[0.09em]"><b class="block font-normal [transition:color_1.4s_cubic-bezier(.4,0,.2,1)] [.circle-reveal_&]:!transition-none [.circle-reveal_&]:text-white">Selamat datang</b></span
+          ><span class="block overflow-hidden mb-[-0.09em] pb-[0.09em]"><b class="block font-normal [transition:color_1.4s_cubic-bezier(.4,0,.2,1)] [.circle-reveal_&]:!transition-none [.circle-reveal_&]:text-[var(--accent)]">di Balai Air Tanah.</b></span>
+        </p>
+      </div>
+      <button id="skip" class="skip absolute right-[var(--pad)] bottom-[30px] z-[4] bg-transparent p-3 text-xs text-[var(--ink)] underline [transition:opacity_.25s] [.travel_&]:pointer-events-none [.travel_&]:opacity-0">Lewati pembuka →</button>
+    </div>
+    <header
+      id="header"
+      class="navbar site-navbar fixed inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto] items-center gap-[15px] px-[var(--pad)] py-[29px] text-white [transition:background_.45s,color_.45s,padding_.55s_var(--ease),transform_.8s_var(--ease),opacity_.8s] [body.intro-header-hidden_&]:opacity-0 [body.intro-travel_&]:!transition-none [&.light]:text-[var(--ink)] [&.light]:backdrop-blur-[12px] [&.light]:bg-[#f8f8f3f2] [&.light]:border-b [&.light]:border-[#d8dddb77] [&.light]:pt-[15px] [&.light]:pb-[15px] max-[600px]:pt-[22px] max-[600px]:pb-[21px] max-[600px]:[&.light]:pt-[13px] max-[600px]:[&.light]:pb-[13px]"
+    >
+      <a class="wordmark max-[600px]:text-[11px]" href="#home" aria-label="Balai Air Tanah — Direktorat Jenderal Sumber Daya Air"
+        ><span class="mark max-[600px]:w-[25px] max-[600px]:h-[25px]"><img class="w-full h-full object-contain" src="assets/logo-pu.png" alt="" /></span><img class="brand-name max-[600px]:w-[125px] [header.light_&]:[filter:brightness(0)]" src="assets/name-bat.png" alt=""
+      /></a>
+      <div class="header-right flex items-center gap-[14px] max-[600px]:gap-[7px]">
+        <nav class="navlinks max-[850px]:hidden" aria-label="Navigasi">
+          <a class="nav-home" href="#home" aria-label="Beranda">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" fill-rule="evenodd" d="M12 2.8 2 11h3v10h5v-6h4v6h5V11h3L12 2.8Zm-2 12.8v5.4h4v-5.4h-4Z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <details class="dropdown dropdown-hover nav-dropdown relative">
+            <summary>
+              Profil <svg class="nav-caret" viewBox="0 0 10 7" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+            </summary>
+            <div class="dropdown-content menu menu-vertical nav-menu before:content-[''] before:absolute before:h-4 before:top-[-16px] before:left-0 before:right-0">
+              <a href="#profil">Tentang Kami</a>
+              <a href="#profil">Tugas dan Fungsi</a>
+              <a href="#profil">Visi dan Misi</a>
+              <a href="#profil">Struktur Organisasi</a>
+              <a href="#profil">Zona Integritas</a>
+              <a href="#kontak">Lokasi dan Kontak</a>
+            </div>
+          </details>
+          <details class="dropdown dropdown-hover nav-dropdown relative">
+            <summary>
+              Pelayanan Publik <svg class="nav-caret" viewBox="0 0 10 7" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+            </summary>
+            <div class="dropdown-content menu menu-vertical nav-menu before:content-[''] before:absolute before:h-4 before:top-[-16px] before:left-0 before:right-0">
+              <details class="nav-submenu relative">
+                <summary>
+                  Layanan Terpadu <svg class="nav-caret nav-caret--right" viewBox="0 0 7 10" aria-hidden="true"><path d="m1 1 4 4-4 4" /></svg>
+                </summary>
+                <div class="dropdown-content menu menu-vertical nav-menu before:content-[''] before:absolute before:h-4 before:top-[-16px] before:left-0 before:right-0">
+                  <a href="#layanan">Layanan Data dan Informasi</a>
+                  <a href="#layanan">Magang/Kunjungan</a>
+                  <a href="#layanan">Peminjaman Ruangan</a>
+                </div>
+              </details>
+              <a href="#layanan">E-PPID</a>
+              <a href="#pengaduan">Layanan Pengaduan</a>
+              <a href="#layanan">Standar Pelayanan</a>
+              <a href="#layanan">Maklumat Pelayanan</a>
+            </div>
+          </details>
+          <details class="dropdown dropdown-hover nav-dropdown relative">
+            <summary>
+              Informasi Publik <svg class="nav-caret" viewBox="0 0 10 7" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+            </summary>
+            <div class="dropdown-content menu menu-vertical nav-menu before:content-[''] before:absolute before:h-4 before:top-[-16px] before:left-0 before:right-0">
+              <a href="#publikasi">Informasi Berkala</a>
+              <a href="#publikasi">Informasi Serta Merta</a>
+              <a href="#publikasi">Informasi Tersedia Setiap Saat</a>
+            </div>
+          </details>
+          <details class="dropdown dropdown-hover nav-dropdown relative">
+            <summary>
+              Publikasi <svg class="nav-caret" viewBox="0 0 10 7" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+            </summary>
+            <div class="dropdown-content menu menu-vertical nav-menu before:content-[''] before:absolute before:h-4 before:top-[-16px] before:left-0 before:right-0">
+              <a href="#berita">Berita</a>
+              <a href="#publikasi">Edukasi Air Tanah</a>
+              <a href="#publikasi">Infografis</a>
+              <details class="nav-submenu relative">
+                <summary>
+                  Galeri <svg class="nav-caret nav-caret--right" viewBox="0 0 7 10" aria-hidden="true"><path d="m1 1 4 4-4 4" /></svg>
+                </summary>
+                <div class="dropdown-content menu menu-vertical nav-menu before:content-[''] before:absolute before:h-4 before:top-[-16px] before:left-0 before:right-0">
+                  <a href="#galeri">Foto</a>
+                  <a href="#galeri">Video</a>
+                </div>
+              </details>
+              <a href="#berita">Pengumuman</a>
+            </div>
+          </details>
+        </nav>
+        <button class="btn btn-ghost searchbtn grid place-items-center w-[35px] h-[35px] border border-current rounded-full bg-transparent text-inherit hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--ink)]" id="searchBtn" aria-label="Cari informasi">
+          <span class="search-glass"></span></button
+        ><button
+          class="btn btn-ghost menubtn hidden max-[850px]:flex border border-current bg-transparent text-inherit rounded-[30px] items-center gap-[10px] py-[10px] px-[14px] text-xs hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--dark)] max-[600px]:text-[11px] max-[600px]:p-[10px]"
+          id="menu"
+          type="button"
+          aria-label="Buka menu"
+          aria-controls="menuDialog"
+          aria-expanded="false"
+        >
+          Menu <span class="menulines grid gap-1 before:content-[''] before:block before:w-[15px] before:h-px before:bg-current after:content-[''] after:block after:w-[10px] after:h-px after:bg-current after:justify-self-end" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero-wrap relative bg-[#102c39] motion-safe:h-[200svh]" id="heroWrap">
+        <div
+          class="hero sticky top-0 h-[100svh] isolate flex items-stretch overflow-hidden px-[var(--pad)] text-white motion-reduce:relative max-[600px]:pb-[11vh] after:content-[''] after:absolute after:inset-0 after:-z-[2] after:bg-[linear-gradient(#0009_0%,#0000_27%_58%,#000b_100%),linear-gradient(90deg,#0003,#0000_65%)] after:block"
+          id="hero"
+        >
+          <div class="hero-plane absolute inset-0 -z-[3] [transform:none] [will-change:auto]">
+            <video
+              class="absolute inset-0 h-full w-full object-cover opacity-0 transition-[opacity] duration-[1150ms] [transition-timing-function:var(--ease)] [body.intro-travel_&]:opacity-100 [body.intro-travel_&]:!transition-none [body.video-started_&]:opacity-100"
+              id="heroVideo"
+              src="assets/Profil%20Balai%20Air%20Tanah.mp4"
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+          </div>
+          <div class="hero-content absolute left-[var(--pad)] right-[var(--pad)] bottom-[clamp(72px,9vh,105px)] block w-auto text-center [transform:none] [will-change:auto] max-[600px]:bottom-[clamp(72px,9vh,92px)] motion-reduce:opacity-100 motion-reduce:[transform:none]">
+            <div class="mx-auto max-w-[760px]">
+              <h1 class="welcome-heading mx-auto max-w-[800px] text-center text-[clamp(35px,5.2vw,70px)] font-normal leading-none tracking-[-0.065em] max-[600px]:text-[clamp(34px,9vw,45px)]">
+                <span class="block overflow-hidden mb-[-0.09em] pb-[0.09em]"><b class="block font-normal transform-none transition-none [body.intro-running_&]:opacity-0">Selamat datang</b></span
+                ><span class="block overflow-hidden mb-[-0.09em] pb-[0.09em]"><b class="block font-normal transform-none transition-none text-[var(--accent)] [body.intro-running_&]:opacity-0">di Balai Air Tanah.</b></span>
+              </h1>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="layanan" class="section services relative z-[2] -mt-[80svh] bg-[#e9eee8] py-[clamp(70px,11vw,150px)] px-[var(--pad)] motion-reduce:mt-0">
+        <div class="head section-heading mb-[45px] max-[600px]:block max-[600px]:mb-[27px]">
+          <div>
+            <div class="eyebrow reveal mb-[22px]">Pelayanan publik</div>
+            <h2 class="reveal section-title">Lebih dekat.<br />Lebih mudah.</h2>
+          </div>
+          <p class="reveal section-description max-[850px]:max-w-[210px] max-[600px]:mt-5">Akses layanan teknis, informasi, laboratorium dan pemantauan air tanah dalam satu tempat.</p>
+        </div>
+        <div class="services-grid grid grid-cols-4 gap-3 max-[850px]:grid-cols-2 max-[600px]:gap-2">
+          <div class="reveal" style="--delay: 0.04s">
+            <button class="card service service-card group max-[850px]:min-h-[220px] max-[600px]:p-[15px] max-[600px]:min-h-[185px]" data-open="advis">
+              <div class="service-top"><span class="service-icon max-[600px]:text-[27px]">◎</span><span class="arrow arrow--interactive">↗</span></div>
+              <div>
+                <h3 class="text-[clamp(25px,3vw,47px)] tracking-[-0.055em] font-medium max-[600px]:text-[25px]">Advis Teknis</h3>
+                <p class="text-xs mt-3 leading-[1.5] max-w-[175px] opacity-[0.79] max-[600px]:text-[11px]">Konsultasi teknis di bidang air tanah.</p>
+              </div>
+            </button>
+          </div>
+          <div class="reveal" style="--delay: 0.13s">
+            <button
+              class="card service service-card group data-[open=siatab]:bg-[var(--accent)] data-[open=silebat]:bg-[#d3e0e8] data-[open=gems]:bg-[#d3e2d6] data-[open=siatab]:hover:bg-[var(--dark)] data-[open=silebat]:hover:bg-[var(--dark)] data-[open=gems]:hover:bg-[var(--dark)] max-[850px]:min-h-[220px] max-[600px]:p-[15px] max-[600px]:min-h-[185px]"
+              data-open="siatab"
+            >
+              <div class="service-top"><span class="service-icon max-[600px]:text-[27px]">◉</span><span class="arrow arrow--interactive">↗</span></div>
+              <div>
+                <h3 class="text-[clamp(25px,3vw,47px)] tracking-[-0.055em] font-medium max-[600px]:text-[25px]">SIATAB</h3>
+                <p class="text-xs mt-3 leading-[1.5] max-w-[175px] opacity-[0.79] max-[600px]:text-[11px]">Sistem Informasi Air Tanah dan Air Baku.</p>
+              </div>
+            </button>
+          </div>
+          <div class="reveal" style="--delay: 0.22s">
+            <button
+              class="card service service-card group data-[open=siatab]:bg-[var(--accent)] data-[open=silebat]:bg-[#d3e0e8] data-[open=gems]:bg-[#d3e2d6] data-[open=siatab]:hover:bg-[var(--dark)] data-[open=silebat]:hover:bg-[var(--dark)] data-[open=gems]:hover:bg-[var(--dark)] max-[850px]:min-h-[220px] max-[600px]:p-[15px] max-[600px]:min-h-[185px]"
+              data-open="silebat"
+            >
+              <div class="service-top"><span class="service-icon max-[600px]:text-[27px]">◇</span><span class="arrow arrow--interactive">↗</span></div>
+              <div>
+                <h3 class="text-[clamp(25px,3vw,47px)] tracking-[-0.055em] font-medium max-[600px]:text-[25px]">SILEBAT</h3>
+                <p class="text-xs mt-3 leading-[1.5] max-w-[175px] opacity-[0.79] max-[600px]:text-[11px]">Informasi layanan laboratorium.</p>
+              </div>
+            </button>
+          </div>
+          <div class="reveal" style="--delay: 0.31s">
+            <button
+              class="card service service-card group data-[open=siatab]:bg-[var(--accent)] data-[open=silebat]:bg-[#d3e0e8] data-[open=gems]:bg-[#d3e2d6] data-[open=siatab]:hover:bg-[var(--dark)] data-[open=silebat]:hover:bg-[var(--dark)] data-[open=gems]:hover:bg-[var(--dark)] max-[850px]:min-h-[220px] max-[600px]:p-[15px] max-[600px]:min-h-[185px]"
+              data-open="gems"
+            >
+              <div class="service-top"><span class="service-icon max-[600px]:text-[27px]">⌁</span><span class="arrow arrow--interactive">↗</span></div>
+              <div>
+                <h3 class="text-[clamp(25px,3vw,47px)] tracking-[-0.055em] font-medium max-[600px]:text-[25px]">GeMS</h3>
+                <p class="text-xs mt-3 leading-[1.5] max-w-[175px] opacity-[0.79] max-[600px]:text-[11px]">Groundwater Monitoring System.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="about relative min-h-[100svh] bg-[var(--paper)] text-[var(--ink)] motion-reduce:h-auto" id="profil" aria-label="Tentang Balai Air Tanah">
+        <div class="about-stage relative isolate h-[100svh] min-h-[620px] overflow-hidden bg-[#18394a] max-[700px]:min-h-[650px] motion-reduce:h-auto motion-reduce:min-h-[75svh] motion-reduce:py-[70px] motion-reduce:relative motion-reduce:overflow-hidden" id="aboutStage">
+          <div
+            class="about-scene absolute inset-0 grid grid-cols-2 items-center text-white opacity-25 [transform:scale(1.06)] [will-change:transform,opacity] [transition:transform_1.5s_var(--ease)_0.12s,opacity_1.1s_ease_0.2s] [.opened_&]:opacity-100 [.opened_&]:[transform:scale(1)] max-[700px]:grid-cols-1 motion-reduce:min-h-[75svh] motion-reduce:relative motion-reduce:!opacity-100 motion-reduce:![transform:none] after:content-[''] after:-z-[1] after:bg-[linear-gradient(90deg,#09283d9c,#09283d35_65%,#09283d66)] after:absolute after:inset-0"
+            id="aboutScene"
+          >
+            <div class="about-scene-photo absolute inset-0 -z-[1]">
+              <img
+                class="absolute inset-x-0 top-[-12%] h-[124%] w-full object-cover [transform:translate3d(0,var(--parallax,0px),0)] [will-change:transform] [filter:brightness(.58)_saturate(.78)] motion-reduce:![transform:none]"
+                data-img="building"
+                data-parallax=".18"
+                alt="Gedung Balai Air Tanah"
+              />
+            </div>
+            <div
+              class="about-copy relative z-[1] col-start-1 max-w-[680px] py-0 pr-0 pl-[var(--pad)] opacity-0 [transform:translateY(35px)] [transition:opacity_.9s_ease_.65s,transform_1s_var(--ease)_.65s] [.opened_&]:opacity-100 [.opened_&]:[transform:translate(0)] max-[700px]:max-w-[560px] max-[700px]:px-6"
+            >
+              <div class="eyebrow mb-6 text-[#f4d17b]">Tentang Balai Air Tanah</div>
+              <h2 class="text-[clamp(48px,7vw,105px)] font-normal leading-[0.92] tracking-[-0.075em] max-[700px]:text-[clamp(43px,11vw,70px)]">Berpijak pada ilmu<span class="text-[var(--accent)]">.</span><br />Untuk negeri<span class="text-[var(--accent)]">.</span></h2>
+              <p class="my-[25px] max-w-[520px] text-[clamp(13px,1.2vw,16px)] leading-[1.8] text-[#e1eaeb] max-[700px]:my-[17px] max-[700px]:text-[13px]">
+                Balai Air Tanah merupakan unit kerja di lingkungan Direktorat Jenderal Sumber Daya Air, Kementerian Pekerjaan Umum, yang mendukung pengelolaan air tanah melalui kajian dan pelayanan teknis.
+              </p>
+              <button class="btn btn-ghost action action-primary" data-open="profile">Mengenal kami <i class="text-[17px] not-italic">↗</i></button>
+            </div>
+            <div class="about-photo-label absolute right-[var(--pad)] bottom-[6vh] z-[2] text-[#ffffffc9] text-[10px] tracking-[0.13em] uppercase max-[700px]:bottom-[8vh] max-[700px]:left-6 max-[700px]:right-auto">Balai Air Tanah · Bandung, Indonesia</div>
+          </div>
+          <div class="absolute left-0 top-0 w-full h-[50.5%] bg-[var(--paper)] z-[5] pointer-events-none [will-change:transform] [transition:transform_1.35s_var(--ease)_0.12s] [transform:translate(0)] [.opened_&]:[transform:translateY(-101%)] motion-reduce:hidden" aria-hidden="true"></div>
+          <div class="absolute left-0 bottom-0 w-full h-[50.5%] bg-[var(--paper)] z-[5] pointer-events-none [will-change:transform] [transition:transform_1.35s_var(--ease)_0.12s] [transform:translate(0)] [.opened_&]:[transform:translateY(101%)] motion-reduce:hidden" aria-hidden="true"></div>
+          <div class="about-progress absolute bottom-[3vh] left-[var(--pad)] right-[var(--pad)] z-[7] flex justify-between items-center gap-[15px] text-[#ffffffc9] text-[10px] tracking-[0.08em] uppercase [mix-blend-mode:difference] max-[700px]:bottom-[2vh] motion-reduce:hidden">
+            <span>Profil Balai Air Tanah</span>
+            <div class="about-progress-track h-px w-[100px] overflow-hidden bg-[#ffffff55]"><span class="origin-left block h-full w-full scale-x-100 bg-white"></span></div>
+            <span>Profil Balai Air Tanah</span>
+          </div>
+        </div>
+      </section>
+      <section id="berita" class="section py-[clamp(70px,11vw,150px)] px-[var(--pad)]">
+        <div class="head section-heading mb-[45px] max-[600px]:block max-[600px]:mb-[27px]">
+          <div>
+            <div class="eyebrow reveal mb-[22px]">Kabar Balai</div>
+            <h2 class="reveal section-title">Berita &amp;<br />kegiatan.</h2>
+          </div>
+          <p class="reveal section-description max-[850px]:max-w-[210px] max-[600px]:mt-5">Ikuti kegiatan dan pengembangan layanan Balai Air Tanah.</p>
+        </div>
+        <div class="news-filters flex gap-2 flex-wrap mb-[22px]" aria-label="Filter berita">
+          <button class="btn btn-sm btn-ghost filter active" data-filter="all" aria-pressed="true">Semua</button><button class="btn btn-sm btn-ghost filter" data-filter="teknis" aria-pressed="false">Teknis</button
+          ><button class="btn btn-sm btn-ghost filter" data-filter="kolaborasi" aria-pressed="false">Kolaborasi</button><button class="btn btn-sm btn-ghost filter" data-filter="kegiatan" aria-pressed="false">Kegiatan</button>
+        </div>
+        <div class="news-grid grid grid-cols-3 gap-[18px] max-[600px]:grid-cols-1 max-[600px]:gap-[30px]">
+          <button class="card tile news-card group reveal" data-category="teknis" data-open="news1">
+            <div class="picture isolate bg-[#486365] relative overflow-hidden w-full h-[clamp(160px,26vw,330px)] max-[600px]:h-[220px] after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:bg-[linear-gradient(#0000_25%,#0b20303b)]">
+              <img class="parallax-image transition-[filter] duration-500 group-hover:[filter:saturate(1)]" data-img="survey" data-parallax=".19" alt="Tim pengukuran geolistrik" /><span class="arrow arrow--interactive absolute bottom-[13px] right-[13px] z-[1] bg-[#102d424f] text-white">↗</span>
+            </div>
+            <div class="meta text-[10px] font-bold tracking-[0.09em] uppercase text-[#7d877d] mt-[17px] mb-3">Teknis · Kegiatan lapangan</div>
+            <h3 class="text-[clamp(21px,2.4vw,33px)] font-medium tracking-[-0.04em] leading-[1.15] mb-6 max-[600px]:text-[26px]">Survei Geolistrik 1D dukung perencanaan air tanah.</h3>
+          </button>
+          <button class="card tile news-card group reveal" style="--delay: 0.12s" data-category="kolaborasi" data-open="news2">
+            <div class="picture isolate bg-[#486365] relative overflow-hidden w-full h-[clamp(160px,26vw,330px)] max-[600px]:h-[220px] after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:bg-[linear-gradient(#0000_25%,#0b20303b)]">
+              <img class="parallax-image transition-[filter] duration-500 group-hover:[filter:saturate(1)]" data-img="lab" data-parallax="-.16" alt="Pembahasan teknis" /><span class="arrow arrow--interactive absolute bottom-[13px] right-[13px] z-[1] bg-[#102d424f] text-white">↗</span>
+            </div>
+            <div class="meta text-[10px] font-bold tracking-[0.09em] uppercase text-[#7d877d] mt-[17px] mb-3">Kolaborasi · Standarisasi</div>
+            <h3 class="text-[clamp(21px,2.4vw,33px)] font-medium tracking-[-0.04em] leading-[1.15] mb-6 max-[600px]:text-[26px]">Pembahasan teknis tata cara perekaman Borehole Camera.</h3>
+          </button>
+          <button class="card tile news-card group reveal" style="--delay: 0.24s" data-category="kegiatan" data-open="news3">
+            <div class="picture isolate bg-[#486365] relative overflow-hidden w-full h-[clamp(160px,26vw,330px)] max-[600px]:h-[220px] after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:bg-[linear-gradient(#0000_25%,#0b20303b)]">
+              <img class="parallax-image transition-[filter] duration-500 group-hover:[filter:saturate(1)]" data-img="field" data-parallax=".15" alt="Kegiatan lapangan Balai" /><span class="arrow arrow--interactive absolute bottom-[13px] right-[13px] z-[1] bg-[#102d424f] text-white">↗</span>
+            </div>
+            <div class="meta text-[10px] font-bold tracking-[0.09em] uppercase text-[#7d877d] mt-[17px] mb-3">Kegiatan · Investigasi</div>
+            <h3 class="text-[clamp(21px,2.4vw,33px)] font-medium tracking-[-0.04em] leading-[1.15] mb-6 max-[600px]:text-[26px]">Koordinasi survei geolistrik bersama pemangku kepentingan.</h3>
+          </button>
+        </div>
+      </section>
+      <section id="publikasi" class="section publications bg-[#eef0e9] py-[clamp(70px,11vw,150px)] px-[var(--pad)]">
+        <div class="head section-heading mb-[42px] max-[600px]:block max-[600px]:mb-[27px]">
+          <div>
+            <div class="eyebrow reveal mb-[22px]">Publikasi dan edukasi</div>
+            <h2 class="reveal section-title">Pengetahuan untuk<br /><em>masa depan.</em></h2>
+          </div>
+          <p class="reveal section-description max-[850px]:max-w-[210px] max-[600px]:mt-5">Jelajahi bahan bacaan, infografis, dan informasi seputar air tanah melalui pilihan konten berikut.</p>
+        </div>
+        <div class="pub-grid reveal grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[13px] max-[850px]:grid-cols-2 max-[600px]:gap-2" id="publicationList"></div>
+      </section>
+      <section id="pengaduan" class="section feedback bg-[#e7ece5] grid grid-cols-2 gap-[45px] py-[clamp(70px,11vw,150px)] px-[var(--pad)] max-[850px]:grid-cols-1 max-[850px]:gap-[35px]">
+        <div>
+          <div class="eyebrow reveal mb-[25px]">Partisipasi masyarakat</div>
+          <h2 class="reveal text-[clamp(46px,5.6vw,80px)] font-normal leading-[0.96] tracking-[-0.075em]">Suara Anda.<br />Perbaikan kami.</h2>
+        </div>
+        <div class="metrics reveal grid grid-cols-2 gap-3">
+          <div class="metric bg-[var(--paper)] p-[22px] min-h-[180px] flex flex-col gap-[15px] justify-between max-[600px]:p-[15px]">
+            <span class="text-xs leading-[1.4]">Jumlah pengaduan</span><strong class="text-[clamp(40px,4.8vw,68px)] font-medium tracking-[-0.07em]">0</strong><button data-open="complaint" class="btn btn-ghost action action-compact">Kanal pengaduan <i class="text-[17px] not-italic">↗</i></button>
+          </div>
+          <div class="metric bg-[var(--paper)] p-[22px] min-h-[180px] flex flex-col gap-[15px] justify-between max-[600px]:p-[15px]">
+            <span class="text-xs leading-[1.4]">Indeks kepuasan masyarakat</span><strong class="text-[clamp(40px,4.8vw,68px)] font-medium tracking-[-0.07em]">98,10%</strong
+            ><button data-open="report" class="btn btn-ghost action action-compact">Hasil survei <i class="text-[17px] not-italic">↗</i></button>
+          </div>
+          <p class="metric-note text-[11px] text-[#65756f] col-span-2 leading-[1.5]">Angka contoh dari desain awal, belum terhubung ke data layanan resmi.</p>
+        </div>
+      </section>
+      <section id="galeri" class="section py-[clamp(70px,11vw,150px)] px-[var(--pad)]">
+        <div class="head section-heading mb-[45px] max-[600px]:block max-[600px]:mb-[27px]">
+          <div>
+            <div class="eyebrow reveal mb-[22px]">Dokumentasi</div>
+            <h2 class="reveal section-title">Dari lapangan.</h2>
+          </div>
+          <p class="reveal section-description max-[850px]:max-w-[210px] max-[600px]:mt-5">Melihat lebih dekat pekerjaan Balai Air Tanah.</p>
+        </div>
+        <div class="gallery reveal grid grid-cols-[1.1fr_0.9fr] gap-3 max-[600px]:grid-cols-1">
+          <button class="picture group isolate bg-[#486365] w-full block relative overflow-hidden border-0 p-0 text-left text-white h-[clamp(250px,44vw,560px)] max-[600px]:h-[275px] after:content-[''] after:absolute after:inset-0 after:bg-[linear-gradient(#0000_20%,#091e30a8)]" data-open="gallery1">
+            <img class="parallax-image" data-img="field" data-parallax=".18" alt="Investigasi air tanah" /><span
+              class="caption absolute bottom-[22px] left-[22px] right-[22px] z-[2] flex justify-between items-end text-[clamp(18px,2.5vw,34px)] tracking-[-0.04em] max-[600px]:left-3 max-[600px]:right-3 max-[600px]:bottom-[13px]"
+              >Investigasi air tanah <span class="arrow arrow--interactive">↗</span></span
+            >
+          </button>
+          <div class="grid gap-3 grid-rows-2 max-[600px]:grid-cols-2 max-[600px]:grid-rows-[190px]">
+            <button class="picture group isolate bg-[#486365] w-full block relative overflow-hidden border-0 p-0 text-left text-white h-auto min-h-[145px] after:content-[''] after:absolute after:inset-0 after:bg-[linear-gradient(#0000_20%,#091e30a8)]" data-open="gallery2">
+              <img class="parallax-image" data-img="survey" data-parallax="-.16" alt="Pengukuran geolistrik" /><span
+                class="caption absolute bottom-[22px] left-[22px] right-[22px] z-[2] flex justify-between items-end text-[clamp(18px,2.5vw,34px)] tracking-[-0.04em] max-[600px]:left-3 max-[600px]:right-3 max-[600px]:bottom-[13px]"
+                >Geolistrik 1D <span class="arrow arrow--interactive">↗</span></span
+              ></button
+            ><button class="picture group isolate bg-[#486365] w-full block relative overflow-hidden border-0 p-0 text-left text-white h-auto min-h-[145px] after:content-[''] after:absolute after:inset-0 after:bg-[linear-gradient(#0000_20%,#091e30a8)]" data-open="gallery3">
+              <img class="parallax-image" data-img="pump" data-parallax=".16" alt="Kegiatan pumping test" /><span
+                class="caption absolute bottom-[22px] left-[22px] right-[22px] z-[2] flex justify-between items-end text-[clamp(18px,2.5vw,34px)] tracking-[-0.04em] max-[600px]:left-3 max-[600px]:right-3 max-[600px]:bottom-[13px]"
+                >Pumping Test <span class="arrow arrow--interactive">↗</span></span
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sosial-media" class="section social-section bg-[#dfe8e2] grid grid-cols-2 gap-[8vw] py-[clamp(70px,11vw,150px)] px-[var(--pad)] max-[850px]:grid-cols-1 max-[850px]:gap-[35px]">
+        <div>
+          <div class="eyebrow reveal">Terhubung dengan kami</div>
+          <h2 class="reveal section-title">Ikuti kabar<br /><em>Balai Air Tanah.</em></h2>
+          <p class="social-intro reveal text-sm leading-[1.75] text-[#68777a] max-w-[390px] mt-6">Temukan dokumentasi kegiatan, informasi layanan, dan edukasi melalui kanal media sosial Balai Air Tanah.</p>
+        </div>
+        <div class="social-links reveal grid grid-cols-1 content-center">
+          <a class="social-link" href="#kontak" data-open="social">
+            <span class="text-2xl tracking-[-0.04em] max-[600px]:text-[21px]">Instagram</span>
+            <b class="col-start-2 row-[1/3] text-2xl font-normal">↗</b>
+            <small class="text-[11px] text-[#6f8077]">@pu_sda_balaiairtanah · tautan resmi perlu dikonfirmasi</small>
+          </a>
+          <a class="social-link" href="#kontak" data-open="social">
+            <span class="text-2xl tracking-[-0.04em] max-[600px]:text-[21px]">YouTube</span>
+            <b class="col-start-2 row-[1/3] text-2xl font-normal">↗</b>
+            <small class="text-[11px] text-[#6f8077]">Kanal resmi Balai Air Tanah</small>
+          </a>
+          <a class="social-link" href="#kontak" data-open="social">
+            <span class="text-2xl tracking-[-0.04em] max-[600px]:text-[21px]">Media sosial lainnya</span>
+            <b class="col-start-2 row-[1/3] text-2xl font-normal">↗</b>
+            <small class="text-[11px] text-[#6f8077]">Hubungkan kanal resmi</small>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer id="kontak" class="bg-[var(--dark)] text-[#f5f5ee] pt-[65px] px-[var(--pad)] pb-[25px]">
+      <section class="partners pt-[70px] px-[var(--pad)] pb-[75px] bg-[#f0f1eb] text-[var(--ink)]">
+        <div class="eyebrow">Jaringan dan kolaborasi</div>
+        <h2 class="text-[clamp(38px,5vw,68px)] font-normal leading-[0.96] tracking-[-0.075em] mt-[20px] mb-[13px]">Mitra kerja<br /><em class="not-italic text-[#81998c]">kami.</em></h2>
+        <p class="text-[13px] leading-[1.7] text-[#718079] max-w-[440px]">Logo dan tautan instansi atau mitra yang bekerja sama dengan Balai Air Tanah dapat ditampilkan di area ini.</p>
+        <div class="partner-logos grid grid-cols-5 gap-[10px] mt-[35px] max-[850px]:grid-cols-3 max-[600px]:grid-cols-2">
+          <a class="partner-card" href="#kontak">Kementerian<br />Pekerjaan Umum</a>
+          <a class="partner-card" href="#kontak">Ditjen<br />Sumber Daya Air</a>
+          <a class="partner-card" href="#kontak">Mitra<br />Teknis</a>
+          <a class="partner-card" href="#kontak">Instansi<br />Kolaborator</a>
+          <a class="partner-card" href="#kontak">Perguruan<br />Tinggi</a>
+        </div>
+      </section>
+      <div class="foot-top grid grid-cols-[1.4fr_1fr_1fr] gap-[35px] pb-[55px] max-[600px]:grid-cols-2 max-[600px]:gap-[27px]">
+        <div class="max-[600px]:col-span-2">
+          <a class="wordmark max-[600px]:text-[11px]" href="#home" aria-label="Balai Air Tanah — Direktorat Jenderal Sumber Daya Air"
+            ><span class="mark max-[600px]:w-[25px] max-[600px]:h-[25px]"><img class="w-full h-full object-contain" src="assets/logo-pu.png" alt="" /></span><img class="brand-name max-[600px]:w-[125px]" src="assets/name-bat.png" alt=""
+          /></a>
+          <p class="foot-copy text-[#bdc9c9] leading-[1.6] mt-4 text-[13px] max-w-[220px]">Menjaga air tanah untuk masa depan Indonesia.</p>
+        </div>
+        <div>
+          <h3 class="text-base mb-[15px]">Jelajahi</h3>
+          <a class="footer-link" href="#profil">Profil Balai</a>
+          <a class="footer-link" href="#layanan">Layanan utama</a>
+          <a class="footer-link" href="#berita">Berita dan kegiatan</a>
+          <a class="footer-link" href="#publikasi">Publikasi</a>
+          <a class="footer-link" href="#galeri">Galeri</a>
+        </div>
+        <div>
+          <h3 class="text-base mb-[15px]">Informasi</h3>
+          <a class="footer-link" href="#pengaduan">Layanan pengaduan</a>
+          <button class="footer-link" data-open="social">Media sosial</button>
+          <button class="footer-link" data-open="contact">Kontak Balai</button>
+        </div>
+      </div>
+      <div class="foot-bottom flex justify-between items-center gap-[15px] border-t border-[#ffffff35] pt-[22px] text-[11px] text-[#aec0c5] max-[600px]:items-start">
+        <span>© 2026 Balai Air Tanah.</span><button class="btn btn-ghost action action-primary replay">Putar ulang intro <i class="text-[17px] not-italic">↻</i></button>
+      </div>
+      <p class="demo-note text-[10px] leading-[1.5] text-[#9fb3bb] mt-[18px]">Prototipe dengan intro minimalis, parallax, dan split-reveal otomatis pada profil saat section memasuki layar. Hero menggunakan video profil Balai Air Tanah. Layanan belum terhubung ke backend resmi.</p>
+    </footer>
+    <dialog class="modal dialog-shell" id="menuDialog" aria-label="Menu navigasi">
+      <div class="modal-box dialog-inner">
+        <div class="dialog-top">
+          <div class="eyebrow">Balai Air Tanah</div>
+          <button class="btn btn-ghost dialog-close" data-close aria-label="Tutup menu">×</button>
+        </div>
+        <nav class="menu menu-vertical menu-list">
+          <button class="btn btn-ghost" id="menuSearchBtn" type="button">Cari informasi <span class="search-glass" aria-hidden="true"></span></button>
+          <a href="#home">Beranda <span>↗</span></a>
+          <details class="menu-group">
+            <summary>Profil <span class="text-[.65em]">⌄</span></summary>
+            <div class="menu-sublist">
+              <a href="#profil">Tentang Kami</a>
+              <a href="#profil">Tugas dan Fungsi</a>
+              <a href="#profil">Visi dan Misi</a>
+              <a href="#profil">Struktur Organisasi</a>
+              <a href="#profil">Zona Integritas</a>
+              <a href="#kontak">Lokasi dan Kontak</a>
+            </div>
+          </details>
+          <details class="menu-group">
+            <summary>Pelayanan Publik <span class="text-[.65em]">⌄</span></summary>
+            <div class="menu-sublist">
+              <details>
+                <summary>Layanan Terpadu <span class="text-[.65em]">›</span></summary>
+                <div class="menu-sublist menu-sublist--nested">
+                  <a href="#layanan">Layanan Data dan Informasi</a>
+                  <a href="#layanan">Magang/Kunjungan</a>
+                  <a href="#layanan">Peminjaman Ruangan</a>
+                </div>
+              </details>
+              <a href="#layanan">E-PPID</a>
+              <a href="#pengaduan">Layanan Pengaduan</a>
+              <a href="#layanan">Standar Pelayanan</a>
+              <a href="#layanan">Maklumat Pelayanan</a>
+            </div>
+          </details>
+          <details class="menu-group">
+            <summary>Informasi Publik <span class="text-[.65em]">⌄</span></summary>
+            <div class="menu-sublist">
+              <a href="#publikasi">Informasi Berkala</a>
+              <a href="#publikasi">Informasi Serta Merta</a>
+              <a href="#publikasi">Informasi Tersedia Setiap Saat</a>
+            </div>
+          </details>
+          <details class="menu-group">
+            <summary>Publikasi <span class="text-[.65em]">⌄</span></summary>
+            <div class="menu-sublist">
+              <a href="#berita">Berita</a>
+              <a href="#publikasi">Edukasi Air Tanah</a>
+              <a href="#publikasi">Infografis</a>
+              <details>
+                <summary>Galeri <span class="text-[.65em]">›</span></summary>
+                <div class="menu-sublist menu-sublist--nested">
+                  <a href="#galeri">Foto</a>
+                  <a href="#galeri">Video</a>
+                </div>
+              </details>
+              <a href="#berita">Pengumuman</a>
+            </div>
+          </details>
+          <button class="replay">Putar ulang intro <span>↻</span></button>
+        </nav>
+      </div>
+    </dialog>
+    <dialog class="modal dialog-shell" id="searchDialog" aria-labelledby="searchTitle">
+      <div class="modal-box dialog-inner">
+        <div class="dialog-top">
+          <div class="eyebrow">Pencarian</div>
+          <button class="btn btn-ghost dialog-close" data-close aria-label="Tutup pencarian">×</button>
+        </div>
+        <h2 class="text-[clamp(35px,5vw,53px)] font-normal leading-[0.96] tracking-[-0.075em] mb-[23px]" id="searchTitle">Apa yang Anda cari?</h2>
+        <label class="search-field flex items-center gap-[13px] border border-[#aebbb3] px-[15px] py-[14px]"
+          ><span class="search-glass"></span><input type="search" id="searchInput" class="input input-ghost w-full min-w-0 border-0 bg-transparent outline-none" placeholder="Cari layanan, berita, publikasi..." aria-label="Kata kunci pencarian"
+        /></label>
+        <div
+          class="search-results [&_button]:flex [&_button]:w-full [&_button]:justify-between [&_button]:gap-[15px] [&_button]:border-b [&_button]:border-[var(--line)] [&_button]:bg-transparent [&_button]:py-[15px] [&_button]:text-left [&_button]:text-[14px] [&_small]:text-[#6a7b75] [&_p]:my-[15px] [&_p]:text-[#6a7b75] [&_p]:text-[13px] [&_p]:leading-[1.7]"
+          id="searchResults"
+        ></div>
+      </div>
+    </dialog>
+    <dialog class="modal dialog-shell" id="detailDialog" aria-labelledby="detailTitle">
+      <div class="modal-box dialog-inner">
+        <div class="dialog-top">
+          <div class="eyebrow" id="detailLabel">Balai Air Tanah</div>
+          <button class="btn btn-ghost dialog-close" data-close aria-label="Tutup detail">×</button>
+        </div>
+        <h2 class="text-[clamp(35px,5vw,53px)] font-normal leading-[0.96] tracking-[-0.075em] mb-[23px]" id="detailTitle"></h2>
+        <div class="detail-body text-[15px] leading-[1.8] text-[#52696b]" id="detailBody"></div>
+      </div>
+    </dialog>
+    <script src="script.js" defer></script>
+  </body>
+</html>
