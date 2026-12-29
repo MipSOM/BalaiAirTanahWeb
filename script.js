@@ -900,3 +900,112 @@ document.querySelectorAll("[data-filter]").forEach(
     moved = 0;
   }, true);
 })();
+
+(() => {
+  // Untuk semua pengunjung: true = ada game hari ini, false = tidak ada
+  const ADA_GAME = true;
+  const LINK_GAME = "html/Quiz-Air-Tanah.html";
+  const KEY = "batGameOn"; // pilihan uji coba, hanya tersimpan di browser ini
+
+  const footer = document.getElementById("kontak");
+  const tools = document.querySelector(".header-right");
+  if (!footer || document.getElementById("game")) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #game[hidden],#gameFab[hidden]{display:none!important}
+
+    #game{position:relative;overflow:hidden;min-height:560px;display:grid;place-items:center;padding:90px var(--pad,24px);background:var(--dark,#0c273a);color:#fff;text-align:center}
+    #game h2{margin:20px 0 18px;font-size:clamp(44px,7vw,100px);font-weight:400;line-height:.94;letter-spacing:-.075em}
+    #game h2 em{font-style:normal;color:var(--accent,#ffc348)}
+    #game p{max-width:420px;margin:0 auto 30px;line-height:1.7;color:#c9d7dc}
+    #game .play{display:inline-flex;gap:28px;align-items:center;padding:17px 30px;background:var(--accent,#ffc348);color:var(--dark,#0c273a);font-weight:700;text-decoration:none;transition:transform .3s}
+    #game .play:hover{transform:translateY(-4px)}
+    #game .curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;display:flex;align-items:center;background:var(--paper,#f8f8f3);color:var(--ink,#112b40);font-size:clamp(34px,6vw,86px);letter-spacing:-.06em;white-space:nowrap;transition:transform 1.3s var(--ease,ease) .5s}
+    #game .curtain.l{left:0;justify-content:flex-end;padding-right:.15em;border-right:3px solid var(--accent,#ffc348)}
+    #game .curtain.r{right:0;padding-left:.15em}
+    #game.open .curtain.l{transform:translateX(-101%)}
+    #game.open .curtain.r{transform:translateX(101%)}
+
+    #gameFab{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:12px;border:0;padding:0;background:none;transition:opacity .3s,translate .3s}
+    #gameFab span{padding:11px 16px;border-radius:14px 14px 4px 14px;background:#fff;color:#112b40;font-size:13px;font-weight:700;box-shadow:0 8px 22px #0c273a33}
+    #gameFab b{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--accent,#ffc348);font-size:30px;box-shadow:0 8px 22px #0c273a55;animation:game-ring 2.4s ease-in-out infinite}
+    #gameFab b::after{content:"1";position:absolute;top:-3px;right:-3px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-size:12px}
+    #gameFab.away,body.intro-running #gameFab{opacity:0;translate:0 30px;pointer-events:none}
+    @media (max-width:600px){#gameFab{right:14px;bottom:14px}#gameFab span{display:none}}
+    @keyframes game-ring{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}82%{transform:rotate(12deg)}88%{transform:rotate(-8deg)}}
+
+    #devMenu{position:relative;font-size:12px}
+    #devMenu summary{list-style:none;cursor:pointer;padding:9px 14px;border:1px solid currentColor;border-radius:30px;white-space:nowrap}
+    #devMenu summary::-webkit-details-marker{display:none}
+    #devMenu div{position:absolute;right:0;top:calc(100% + 10px);width:210px;padding:6px;background:#fff;color:#112b40;box-shadow:0 12px 30px #0003}
+    #devMenu button{display:flex;justify-content:space-between;width:100%;padding:12px;border:0;background:none;color:inherit;text-align:left}
+    #devMenu button:hover{background:#eef0e9}`;
+  document.head.appendChild(style);
+
+  // Section paling terakhir (tepat sebelum footer)
+  const section = document.createElement("section");
+  section.id = "game";
+  section.innerHTML = `
+    <div>
+      <div class="eyebrow">Game hari ini</div>
+      <h2>Kuis<br><em>Air Tanah.</em></h2>
+      <p>Ada tantangan baru untuk Sobat. Uji pengetahuanmu tentang air tanah.</p>
+      <a class="play" href="${LINK_GAME}">Mainkan sekarang <span>↗</span></a>
+    </div>
+    <div class="curtain l" aria-hidden="true">Ada game</div>
+    <div class="curtain r" aria-hidden="true">hari ini!</div>`;
+  footer.before(section);
+
+  // Tombol melayang
+  const fab = document.createElement("button");
+  fab.type = "button";
+  fab.id = "gameFab";
+  fab.setAttribute("aria-label", "Ada game hari ini. Lihat game");
+  fab.innerHTML = "<span>Ada game hari ini!</span><b>🎮</b>";
+  fab.onclick = () => section.scrollIntoView({ behavior: "smooth" });
+  document.body.appendChild(fab);
+
+  // Tirai terbuka saat section terlihat, tertutup lagi setelah ditinggalkan
+  new IntersectionObserver(
+    ([entry]) => {
+      if (entry.intersectionRatio >= 0.4) section.classList.add("open");
+      else if (!entry.isIntersecting) section.classList.remove("open");
+      fab.classList.toggle("away", entry.intersectionRatio >= 0.4);
+    },
+    { threshold: [0, 0.4] },
+  ).observe(section);
+
+  let on = ADA_GAME;
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved !== null) on = saved === "1";
+  } catch (e) {}
+
+  // Dropdown uji coba, menggantikan tombol sementara di navbar
+  document.querySelector(".navlinks .foot-bottom")?.remove();
+  const menu = document.createElement("details");
+  menu.id = "devMenu";
+  menu.innerHTML = '<summary>Uji coba ▾</summary><div><button type="button" data-test="intro">Putar intro <span>↻</span></button><button type="button" data-test="game">Game <span></span></button></div>';
+  tools?.prepend(menu);
+
+  function apply() {
+    section.hidden = fab.hidden = !on;
+    menu.querySelector('[data-test="game"] span').textContent = on ? "ON" : "OFF";
+  }
+  menu.querySelector('[data-test="intro"]').onclick = () => {
+    menu.open = false;
+    if (typeof playIntro === "function") playIntro(true);
+  };
+  menu.querySelector('[data-test="game"]').onclick = () => {
+    on = !on;
+    try {
+      localStorage.setItem(KEY, on ? "1" : "0");
+    } catch (e) {}
+    apply();
+  };
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target)) menu.open = false;
+  });
+  apply();
+})();
