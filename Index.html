@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Balai Air Tanah — Air untuk masa depan</title>
     <link rel="stylesheet" href="tailwind.css" />
+    <link rel="stylesheet" href="bg-effects.css" />
   </head>
   <body
     data-theme="bat"
@@ -38,11 +39,19 @@
       id="header"
       class="navbar site-navbar fixed inset-x-0 top-0 z-30 grid grid-cols-[1fr_auto] items-center gap-[15px] px-[var(--pad)] py-[29px] text-white [transition:background_.45s,color_.45s,padding_.55s_var(--ease),transform_.8s_var(--ease),opacity_.8s] [body.intro-header-hidden_&]:opacity-0 [body.intro-travel_&]:!transition-none [&.light]:text-[var(--ink)] [&.light]:backdrop-blur-[12px] [&.light]:bg-[#f8f8f3f2] [&.light]:border-b [&.light]:border-[#d8dddb77] [&.light]:pt-[15px] [&.light]:pb-[15px] max-[600px]:pt-[22px] max-[600px]:pb-[21px] max-[600px]:[&.light]:pt-[13px] max-[600px]:[&.light]:pb-[13px]"
     >
-      <a class="wordmark max-[600px]:text-[11px]" href="#home" aria-label="Balai Air Tanah — Direktorat Jenderal Sumber Daya Air"
-        ><span class="mark max-[600px]:w-[25px] max-[600px]:h-[25px]"><img class="w-full h-full object-contain" src="assets/logo-pu.png" alt="" /></span><img class="brand-name max-[600px]:w-[125px] [header.light_&]:[filter:brightness(0)]" src="assets/name-bat.png" alt=""
-      /></a>
+      <a class="wordmark" href="#home" aria-label="Balai Air Tanah — Direktorat Jenderal Sumber Daya Air" style="display: flex; align-items: center; gap: 10px">
+        <span class="mark" style="display: block; flex: none; width: clamp(28px, 5vw, 38px); height: clamp(28px, 5vw, 38px)">
+          <img class="w-full h-full object-contain" src="assets/logo-pu.png" alt="" />
+        </span>
+        <img class="brand-name [header.light_&]:[filter:brightness(0)]" src="assets/name-bat.png" alt="" style="display: block; width: auto; height: clamp(28px, 5vw, 38px)" />
+      </a>
       <div class="header-right flex items-center gap-[14px] max-[600px]:gap-[7px]">
         <nav class="navlinks max-[850px]:hidden" aria-label="Navigasi">
+          <!-- tombol sementera -->
+          <div class="foot-bottom">
+            <button class="btn btn-ghost action action-primary replay">Putar ulang intro <i class="text-[17px] not-italic">↻</i></button>
+          </div>
+          <!-- end -->
           <a class="nav-home" href="#home" aria-label="Beranda">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" fill-rule="evenodd" d="M12 2.8 2 11h3v10h5v-6h4v6h5V11h3L12 2.8Zm-2 12.8v5.4h4v-5.4h-4Z" clip-rule="evenodd" />
@@ -379,9 +388,12 @@
       </section>
       <div class="foot-top grid grid-cols-[1.4fr_1fr_1fr] gap-[35px] pb-[55px] max-[600px]:grid-cols-2 max-[600px]:gap-[27px]">
         <div class="max-[600px]:col-span-2">
-          <a class="wordmark max-[600px]:text-[11px]" href="#home" aria-label="Balai Air Tanah — Direktorat Jenderal Sumber Daya Air"
-            ><span class="mark max-[600px]:w-[25px] max-[600px]:h-[25px]"><img class="w-full h-full object-contain" src="assets/logo-pu.png" alt="" /></span><img class="brand-name max-[600px]:w-[125px]" src="assets/name-bat.png" alt=""
-          /></a>
+          <a class="wordmark" href="#home" aria-label="Balai Air Tanah — Direktorat Jenderal Sumber Daya Air" style="display: flex; align-items: center; gap: 10px">
+            <span class="mark" style="display: block; flex: none; width: clamp(28px, 5vw, 38px); height: clamp(28px, 5vw, 38px)">
+              <img class="w-full h-full object-contain" src="assets/logo-pu.png" alt="" />
+            </span>
+            <img class="brand-name [header.light_&]:[filter:brightness(0)]" src="assets/name-bat.png" alt="" style="display: block; width: auto; height: clamp(28px, 5vw, 38px)" />
+          </a>
           <p class="foot-copy text-[#bdc9c9] leading-[1.6] mt-4 text-[13px] max-w-[220px]">Menjaga air tanah untuk masa depan Indonesia.</p>
         </div>
         <div>
@@ -495,6 +507,7 @@
         <div class="detail-body text-[15px] leading-[1.8] text-[#52696b]" id="detailBody"></div>
       </div>
     </dialog>
+    <script src="bg-effects.js" defer></script>
     <script src="script.js" defer></script>
   </body>
 </html>

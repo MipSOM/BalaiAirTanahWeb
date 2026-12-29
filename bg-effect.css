@@ -1,0 +1,59 @@
+.has-fx { position: relative; isolation: isolate; overflow: clip; }
+
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;            /* di atas warna section, di bawah konten */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Latar bergerak: dua gumpalan warna yang mengalir pelan seperti air */
+.fx-blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c1), transparent 65%);
+  opacity: .38;
+  animation: fx-drift 16s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.fx-blob:nth-child(1) { top: -25vmax; left: -15vmax; }
+.fx-blob:nth-child(2) {
+  right: -20vmax;
+  bottom: -30vmax;
+  background: radial-gradient(circle, var(--c2), transparent 65%);
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+.fx-on .fx-blob { animation-play-state: running; }
+
+@keyframes fx-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(18vw, 10vh) scale(1.2); }
+  100% { transform: translate(6vw, 22vh) scale(.9); }
+}
+
+/* Cahaya yang mengikuti mouse */
+.fx-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 65%);
+  opacity: 0;
+  transition: opacity .5s;
+}
+.fx-hover .fx-glow { opacity: .55; }
+
+/* Section Profil: efek diletakkan di atas foto */
+.fx-over { z-index: 2; mix-blend-mode: screen; }
+.fx-over .fx-blob { opacity: .2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-glow { display: none; }
+}
