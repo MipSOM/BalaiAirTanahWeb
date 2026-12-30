@@ -1,189 +1,511 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz Air Tanah</title>
-<meta name="claude:search" content="Game quiz mirip Kahoot tentang air tanah. Pemain masuk lobi, menjawab tiga soal berwaktu yang berganti otomatis, melihat papan skor dan podium, lalu pemenang membuat bukti di halaman terpisah. Warna ungu dan toska dengan maskot tetesan air.">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
-<style>
-:root{--a:#3b1a8f;--b:#0a8f9e;--card:#fff;--ink:#23104f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--a:#1d0c4d;--b:#05525c;--card:#231a45;--ink:#f3efff;color-scheme:dark}}
-:root[data-theme=dark]{--a:#1d0c4d;--b:#05525c;--card:#231a45;--ink:#f3efff;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:'Baloo 2',system-ui,sans-serif;font-weight:600;color:#fff;text-align:center;background:linear-gradient(160deg,var(--a),var(--b)) fixed;overflow-x:hidden}
-body::before,body::after{content:"";position:fixed;z-index:-1;width:60vmax;height:60vmax;background:#ffffff12;left:-20vmax;top:-15vmax;border-radius:42%;animation:spin 18s linear infinite}
-body::after{left:auto;top:auto;right:-25vmax;bottom:-25vmax;animation-duration:26s}
-main{max-width:760px;margin:auto;padding:14px}
-h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;margin:10px 0;font-weight:800;text-shadow:0 5px 0 #0004}
-.card{background:var(--card);color:var(--ink);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 7px 0 #0004;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-h2{font-size:1.6rem;margin:6px 0;line-height:1.2}
-button,.btn{font:800 1.15rem 'Baloo 2',system-ui,sans-serif;border:0;border-radius:14px;padding:12px 20px;color:#fff;background:#23104f;box-shadow:0 6px 0 #0005;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 3px}
-button:active:not(:disabled){transform:translateY(5px);box-shadow:none}
-button:disabled{opacity:.45;cursor:not-allowed}
-.big{width:100%;font-size:1.6rem;background:#ff4f8b}.small{font-size:.85rem;padding:6px 12px}
-input,select{font:600 1.2rem 'Baloo 2',system-ui,sans-serif;width:100%;padding:12px;margin:6px 0;border-radius:12px;border:3px solid #a99bd0;background:var(--card);color:var(--ink);text-align:center}
-.clock{display:flex;gap:10px;justify-content:center}
-.clock b{background:#23104f;color:#fff;border-radius:14px;min-width:82px;font-size:2.4rem;padding:4px}
-.clock small{display:block;font-size:.8rem}
-.urgent b{background:#ff4f8b;animation:beat .5s infinite alternate}
-.drop{width:120px;animation:hop .9s infinite ease-in-out}.sad{animation:shake .4s 3;filter:grayscale(.6)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;background:#7b3ff2;border:6px solid #fff;flex:none}
-.bar{height:14px;background:#0004;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#ffd23f}
-.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.ans button{min-height:128px;margin:0;font-size:1.3rem;animation:pop .5s backwards}
-.ans span{display:block;font-size:2.2rem;line-height:1}
-.ans button:disabled{opacity:.3}.ans button.pick,.ans button.right{opacity:1;outline:5px solid #fff}
-.ans button.right{animation:beat .35s 4 alternate}
-.row{display:flex;justify-content:space-between;background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;margin:9px 0;font-size:1.3rem;animation:slide .5s backwards}
-.row.me{background:#ffd23f;color:#23104f}
-.chip{display:inline-block;background:#fff;color:#23104f;border-radius:10px;padding:6px 14px;margin:5px;animation:pop .4s backwards}
-.podium{display:flex;align-items:flex-end;gap:8px;min-height:320px;margin:10px 0}
-.podium>div{flex:1;min-width:0;overflow-wrap:anywhere;animation:pop .6s backwards}
-.podium i{display:flex;justify-content:center;padding-top:10px;font-style:normal;font-size:3rem;font-weight:800;border-radius:14px 14px 0 0;box-shadow:inset 0 8px 0 #fff5}
-.confetti{position:fixed;top:-20px;width:10px;height:18px;pointer-events:none;animation:fall linear forwards}
-img{max-width:100%;border-radius:14px}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-@keyframes slide{from{transform:translateX(-60px);opacity:0}}
-@keyframes hop{50%{transform:translateY(-16px) scale(.95,1.06)}}
-@keyframes beat{to{transform:scale(1.07)}}
-@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important}}
-body.calm::before,body.calm::after{animation:none}
-.calm .card{animation:none}
-.stage{background:radial-gradient(circle at 50% 100%,#3a2a78,#07031a 70%) fixed}
-.stage::before,.stage::after{display:none}
-.beam{position:fixed;top:-5vh;width:46vw;height:110vh;left:-8vw;pointer-events:none;background:linear-gradient(#fff9,#fff1);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:top;animation:sweep 2.2s ease-in-out infinite alternate;mix-blend-mode:screen;opacity:.5}
-.beam.r{left:auto;right:-8vw;animation-delay:-1.6s;background:linear-gradient(#ffd23fcc,#ffd23f11)}
-.beam.lock{left:27vw;right:auto;animation:none;transition:left 1s;opacity:.65}
-@keyframes sweep{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
-.podium>div{opacity:0;transform:translateY(60px);transition:.7s cubic-bezier(.2,1.5,.4,1);animation:none}
-.podium>div.on{opacity:1;transform:none}
-#say{font-size:1.8rem;min-height:2.4em}
-.stat{display:flex;gap:8px;align-items:flex-end;height:150px;margin:8px 0}
-.stat div{flex:1;font-size:1.3rem}
-.stat i{display:block;border-radius:8px 8px 0 0;transition:height .8s}
-main{padding-bottom:90px}
-#gear,#panel{position:fixed;right:12px;z-index:20}
-#gear{bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;font-size:1rem}
-#panel{bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0;display:flex;flex-direction:column}
-#panel[hidden]{display:none}
-.avs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 12px}
-.avs button{font-size:2rem;margin:0;padding:6px;background:#8883}
-.avs button[aria-pressed=true]{background:#ffd23f;outline:4px solid #7b3ff2}
-.hero{font-size:7rem;animation:hop .9s infinite}
-</style></head><body><main id="app"></main>
-<script>
-// ISI username Instagram resmi Balai (tanpa @)
-const IG="";
-// ISI alamat website Balai (https://...)
-const SITE="";
-const $=s=>document.querySelector(s),app=$('#app');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const drop=(m)=>`<svg class="drop ${m?'sad':''}" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4C70 36 90 56 90 79a40 38 0 01-80 0C10 56 30 36 50 4z" fill="#3fd0ff" stroke="#fff" stroke-width="5"/><g fill="#fff"><circle cx="36" cy="72" r="10"/><circle cx="64" cy="72" r="10"/></g><g fill="#23104f"><circle cx="37" cy="74" r="5"/><circle cx="63" cy="74" r="5"/></g><path d="${m?'M37 101q13-13 26 0':'M35 89q15 18 30 0'}" fill="none" stroke="#23104f" stroke-width="5" stroke-linecap="round"/></svg>`;
-const Q=[
- ['Lapisan batuan yang menyimpan dan mengalirkan air tanah disebut…',['Atmosfer','Akuifer','Aspal','Kawah'],1],
- ['Apa dampak pengambilan air tanah secara berlebihan?',['Hujan makin deras','Gunung makin tinggi','Permukaan tanah turun','Laut jadi tawar'],2],
- ['Cara mana yang membantu mengisi kembali air tanah?',['Membuat sumur resapan','Menyemen seluruh halaman','Menebang pohon','Membiarkan keran menyala'],0]];
-const COL=['#e8308c','#0f9d8a','#f07a13','#7b3ff2'],SH=['★','⬟','✚','◗'];
-const AV=['🐸','🐟','🐢','🦆','🐙','🦀','🐬','🐳'];let av=AV[0];
-let end=Date.now()+86400000,name,n,score,streak,bots,timers=[],ac;
-function clear(){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]}
-const later=(f,ms)=>timers.push(setTimeout(f,ms)),every=(f,ms)=>timers.push(setInterval(f,ms));
-const set={music:true,sfx:true};try{Object.assign(set,JSON.parse(localStorage.getItem('qat')))}catch(e){}
-function tone(f,d,w,type,vol){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
-function beep(f,d=.14,w=0){if(set.sfx)tone(f,d,w,'triangle',.14)}
-const MEL=[523,659,784,659,880,784,659,0,587,698,880,698,784,659,587,0,523,659,784,1047,880,784,659,784,698,587,659,494,523,0,392,0],BASS=[131,175,147,196];
-let step=0,player;
-function music(){if(ac)ac.resume();if(player)return;player=setInterval(()=>{if(!set.music||document.hidden||document.querySelector('#after[hidden]'))return;const i=step++%32;if(MEL[i])tone(MEL[i],.2,0,'square',.022);if(i%2===0)tone(BASS[Math.floor(i/8)]*(i%4?1.5:1),.22,0,'triangle',.08);if(i%4===2)tone(3000,.03,0,'square',.012)},210)}
-document.addEventListener('click',e=>{music();if(e.target.closest('button,a'))beep(620,.07)},true);
-document.addEventListener('keydown',music);
-function settings(){
- const gear=document.createElement('button'),box=document.createElement('div');
- gear.id='gear';gear.textContent='⚙ Pengaturan';box.id='panel';box.className='card';box.hidden=true;
- const draw=()=>{box.innerHTML=[['music','🎵 Lagu'],['sfx','🔊 Efek suara']].map(([k,l])=>`<button data-k="${k}" aria-pressed="${set[k]}">${l}: ${set[k]?'Nyala':'Mati'}</button>`).join('')};
- gear.onclick=()=>{box.hidden=!box.hidden;draw()};
- box.onclick=e=>{const k=e.target.dataset.k;if(!k)return;set[k]=!set[k];try{localStorage.setItem('qat',JSON.stringify(set))}catch(x){}draw()};
- document.body.append(box,gear)}
-settings();
-function confetti(){for(let i=0;i<120;i++){const c=document.createElement('div');c.className='confetti';c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 60%);animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1.5}s`;document.body.append(c);setTimeout(()=>c.remove(),6000)}}
-function show(h){clear();document.body.className='';app.innerHTML=h;scrollTo(0,0)}
-function home(){
- show(`${drop()}<h1>Quiz Air Tanah</h1><p>Balai Air Tanah</p><div class="card"><p id="st"></p><div class="clock" id="clk"></div><button class="big" id="go">Mulai</button></div><p>Tombol uji prototipe</p><button class="small" data-t="10">Waktu sebentar lagi</button><button class="small" data-t="0">Waktu habis</button><button class="small" data-t="86400">Reset waktu</button><br><button id="web">Kembali ke website Balai Air Tanah</button>`);bindWeb();
- app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{end=Date.now()+b.dataset.t*1000;home()});
- $('#go').onclick=join;
- const upd=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));
-  $('#clk').innerHTML=[[s/3600,'jam'],[s/60%60,'menit'],[s%60,'detik']].map(([v,l])=>`<b>${String(Math.floor(v)).padStart(2,'0')}<small>${l}</small></b>`).join('');
-  $('#clk').classList.toggle('urgent',s<=60);$('#go').disabled=!s;
-  $('#st').textContent=!s?'Waktu habis. Quiz sudah ditutup.':s<=60?'Cepat! Quiz segera ditutup!':'Quiz ditutup dalam'};
- upd();every(upd,250)}
-function join(){
- if(Date.now()>=end)return home();
- show(`<h1>Siapa namamu?</h1>${drop()}<div class="card"><input id="nm" maxlength="16" placeholder="Nama panggilan"><p>Pilih karaktermu</p><div class="avs">${AV.map(a=>`<button data-av="${a}" aria-pressed="${a===av}">${a}</button>`).join('')}</div><button class="big" id="ok">Gabung</button></div>`);
- app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=b.dataset.av;app.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('#ok').onclick=()=>{if(Date.now()>=end)return home();name=$('#nm').value.trim();if(name)lobby();else $('#nm').focus()};
- $('#nm').onkeydown=e=>{if(e.key==='Enter')$('#ok').click()}}
-function lobby(){
- n=score=streak=0;bots=AV.filter(a=>a!==av).slice(0,3).map((a,i)=>[a+' '+['Sari','Budi','Dewi'][i]+' (bot)',0,[.8,.6,.4][i]]);
- show(`<h1>Kamu sudah masuk!</h1><div class="hero">${av}</div><p>Menunggu pemain lain…</p><div>${[av+' '+name,...bots.map(b=>b[0])].map((p,i)=>`<span class="chip" style="animation-delay:${i*.7}s">${esc(p)}</span>`).join('')}</div>`);
- [0,1,2,3].forEach(i=>beep(400+i*100,.12,i*.7));later(count,3600)}
-function count(){
- show(`<p>Soal ${n+1} dari ${Q.length}</p><div class="card"><h2>${Q[n][0]}</h2></div><p>Baca dulu soalnya. Pilihan jawaban segera muncul.</p><div class="bar"><i id="w" style="width:0;transition:width 4s linear"></i></div>`);
- document.body.className='calm';later(()=>$('#w').style.width='100%',50);later(question,4100)}
-function question(){
- const [q,opts,ok]=Q[n];let pick=-1,pts=0,done=0,closed=false;
- show(`<div class="top"><div class="ring" id="s">15</div><div id="c">0 dari 4 menjawab</div><div>${esc(name)}<br>${score} poin</div></div><div class="card"><h2>${q}</h2></div><div class="bar"><i id="t"></i></div><div class="ans">${opts.map((o,i)=>`<button style="background:${COL[i]};animation:none"><span>${SH[i]}</span>${o}</button>`).join('')}</div><p id="fb" aria-live="polite">Pilih satu jawaban</p>`);
- document.body.className='calm';
- const t0=Date.now(),bs=[...app.querySelectorAll('.ans button')];
- const picks=bots.map(b=>Math.random()<b[2]?ok:(ok+1+Math.floor(Math.random()*3))%4);
- const close=()=>{if(closed)return;closed=true;clear();bs.forEach(x=>x.disabled=true);$('#fb').textContent=pick<0?'Waktu habis!':'Semua sudah menjawab!';later(()=>result(pick,pts,picks),1200)};
- const count1=()=>{$('#c').textContent=++done+' dari 4 menjawab';beep(500,.07);if(done===4)close()};
- bots.forEach((b,i)=>later(()=>{if(picks[i]===ok)b[1]+=Math.round(650+Math.random()*250);count1()},900+i*800+Math.random()*500));
- bs.forEach((b,i)=>b.onclick=()=>{if(closed||pick>=0)return;pick=i;pts=Math.round(1000-(Date.now()-t0)/30);bs.forEach(x=>x.disabled=true);b.className='pick';$('#fb').textContent='Jawaban terkunci';count1()});
- every(()=>{const l=Math.max(0,15-(Date.now()-t0)/1000);$('#t').style.width=l/.15+'%';$('#s').textContent=Math.ceil(l);if(!l)close()},100)}
-function result(pick,pts,picks){
- const [q,opts,ok]=Q[n],right=pick===ok;streak=right?streak+1:0;
- const gain=right?pts+(streak-1)*100:0;score+=gain;
- const who=[[av+' '+name+' (kamu)',pick],...bots.map((b,i)=>[b[0],picks[i]])];
- const yes=who.filter(w=>w[1]===ok),no=who.filter(w=>w[1]!==ok),num=opts.map((_,i)=>who.filter(w=>w[1]===i).length);
- const list=a=>a.map(w=>esc(w[0])).join(', ')||'tidak ada';
- show(`<h1>${right?'Benar! +'+gain:pick<0?'Tidak menjawab':'Belum tepat'}</h1>${streak>1?`<p>🔥 ${streak} benar beruntun</p>`:''}<div class="card"><h2>${q}</h2><div class="stat">${num.map((v,i)=>`<div>${v} ${i===ok?'✔':'✘'}<i style="height:4px;background:${COL[i]}"></i>${SH[i]}${i===pick?' Kamu':''}</div>`).join('')}</div><p>Jawaban benar: <b>${opts[ok]}</b></p></div><div class="card"><h2>✔ ${yes.length} benar</h2><p>${list(yes)}</p><h2>✘ ${no.length} salah</h2><p>${list(no)}</p></div>`);
- document.body.className='calm';
- later(()=>app.querySelectorAll('.stat i').forEach((e,i)=>e.style.height=4+num[i]*22+'px'),100);
- if(right){confetti();beep(660);beep(990,.2,.13)}else beep(160,.4);
- later(++n<Q.length?board:podium,7000)}
-const ranking=()=>[...bots,[av+' '+name,score,0,1]].sort((a,b)=>b[1]-a[1]);
-function board(){
- show(`<h1>Papan skor</h1>${ranking().map((p,i)=>`<div class="row ${p[3]?'me':''}" style="animation-delay:${i*.2}s"><span>${i+1}. ${esc(p[0])}</span><span>${p[1]}</span></div>`).join('')}<p>Soal berikutnya segera muncul…</p>`);
- later(count,4000)}
-function podium(){
- const all=ranking(),rank=all.findIndex(p=>p[3])+1;
- const col=(i,h,bg)=>`<div id="p${i}"><h2>${esc(all[i][0])}</h2>${all[i][1]}<i style="height:${h}px;background:${bg}">${i+1}</i></div>`;
- show(`<div class="beam" id="b1"></div><div class="beam r" id="b2"></div><h1>Podium juara</h1><p id="say" aria-live="assertive">Lampu dipadamkan…</p><div class="podium">${col(1,130,'#8f9fc4')}${col(0,190,'#f5b400')}${col(2,90,'#c4703c')}</div><button id="skip">Lewati animasi ⏭</button><div id="after" hidden><h2>${rank===1?'Selamat, kamu juara 1!':'Kamu peringkat '+rank}</h2>${rank===1?'<button class="big" id="claim">Klaim hadiah</button>':'<button class="small" id="demo">Uji: jadikan juara 1</button>'}<button class="small" id="again">Main lagi</button><br><button id="web">Kembali ke website Balai Air Tanah</button></div>`);
- document.body.className='stage';
- const say=(t,ms)=>later(()=>$('#say').textContent=t,ms),up=(i,ms)=>later(()=>{$('#p'+i).className='on';[523,784].forEach((f,k)=>beep(f,.35,k*.12))},ms);
- const roll=(ms,len)=>{for(let t=0;t<len;t+=.07)later(()=>beep(110+t*30,.05),ms+t*1000)};
- say('Juara ketiga adalah…',1200);roll(1200,1.8);up(2,3200);
- say('Juara kedua adalah…',4700);roll(4700,2.2);up(1,7200);
- say('Dan juara pertama adalah…',8800);roll(8800,3.4);
- later(()=>['b1','b2'].forEach(i=>$('#'+i).classList.add('lock')),10800);
- up(0,12600);say(all[0][0]+'!',12600);
- const finish=()=>{clear();$('#skip').remove();[0,1,2].forEach(i=>$('#p'+i).className='on');['b1','b2'].forEach(i=>$('#'+i).classList.add('lock'));$('#say').textContent=all[0][0]+'!';confetti();confetti();[523,659,784,1047].forEach((f,i)=>beep(f,.4,i*.15));$('#after').hidden=false;$('#again').onclick=home;bindWeb();
-  if(rank===1)$('#claim').onclick=claim;else $('#demo').onclick=()=>{score=all[0][1]+100;podium()}};
- $('#skip').onclick=finish;later(finish,12900)}
-function bindWeb(){$('#web').onclick=()=>{if(SITE)window.open(SITE,'_blank','noopener');else $('#web').textContent='Alamat website belum diisi'}}
-function claim(){
- show(`<h1>Klaim hadiah</h1><div class="card"><h2>${esc(name)}, juara 1</h2><p>Ke mana hadiahnya dikirim?</p><select id="m">${['DANA','GoPay','OVO','ShopeePay','BRI','BNI','Mandiri','BCA'].map(v=>`<option>${v}</option>`).join('')}</select><input id="no" inputmode="numeric" placeholder="Nomor e-wallet / rekening"><p id="err" aria-live="polite"></p><button class="big" id="mk">Buat bukti pemenang</button></div>`);
- $('#mk').onclick=()=>{const no=$('#no').value.replace(/\D/g,'');if(no.length<8)$('#err').textContent='Isi nomor minimal 8 angka.';else proof($('#m').value,no)}}
-async function proof(m,no){
- const id='BAT-'+Date.now().toString(36).toUpperCase().slice(-6),cv=document.createElement('canvas');cv.width=800;cv.height=900;const x=cv.getContext('2d');
- x.fillStyle='#3b1a8f';x.fillRect(0,0,800,900);x.fillStyle='#fff';x.fillRect(40,40,720,820);x.fillStyle='#ffd23f';x.beginPath();x.arc(400,330,100,0,7);x.fill();x.fillStyle='#23104f';x.textAlign='center';
- [['BUKTI PEMENANG',54,135],['Quiz Balai Air Tanah (prototipe)',30,185],[av,120,372],[name,56,500],['Skor '+score,36,555],['ID: '+id,46,650],[m+' '+no,36,725],[new Date().toLocaleString('id-ID'),26,815]].forEach(([t,s,y])=>{x.font=`800 ${s}px 'Baloo 2', sans-serif`;x.fillText(t,400,y,670)});
- const url=cv.toDataURL('image/png');
- show(`<h1>Bukti pemenang</h1><img alt="Bukti pemenang ${id}" src="${url}"><button class="big" id="dl" hidden>Unduh bukti</button><a class="btn" href="${IG?'https://ig.me/m/'+IG:'https://www.instagram.com/'}" target="_blank" rel="noopener">${IG?'DM Instagram Balai':'Buka Instagram'}</a><p id="msg">Simpan gambar (tekan lama atau klik kanan), lalu kirim lewat DM ke Instagram Balai Air Tanah.</p><button class="small" id="again">Kembali ke awal</button><br><button id="web">Kembali ke website Balai Air Tanah</button>`);bindWeb();
- $('#again').onclick=home;confetti();
- let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(e){}
- const b=$('#dl');if(d&&b){b.hidden=false;b.onclick=async()=>{try{await d.save({filename:'bukti-'+id+'.png',data:await(await fetch(url)).blob()});$('#msg').textContent='Bukti tersimpan.'}catch(e){$('#msg').textContent='Belum tersimpan. Tekan lama gambar untuk menyimpannya.'}}}}
-home();
-</script></body></html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quiz Air Tanah</title>
+    <meta name="claude:search" content="Game quiz mirip Kahoot tentang air tanah. Pemain masuk lobi, menjawab tiga soal berwaktu yang berganti otomatis, melihat papan skor dan podium, lalu pemenang membuat bukti di halaman terpisah. Warna ungu dan toska dengan maskot tetesan air." />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --a: #3b1a8f;
+        --b: #0a8f9e;
+        --card: #fff;
+        --ink: #23104f;
+        box-sizing: border-box;
+        padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --a: #1d0c4d;
+          --b: #05525c;
+          --card: #231a45;
+          --ink: #f3efff;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --a: #1d0c4d;
+        --b: #05525c;
+        --card: #231a45;
+        --ink: #f3efff;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Baloo 2", system-ui, sans-serif;
+        font-weight: 600;
+        color: #fff;
+        text-align: center;
+        background: linear-gradient(160deg, var(--a), var(--b)) fixed;
+        overflow-x: hidden;
+      }
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        width: 60vmax;
+        height: 60vmax;
+        background: #ffffff12;
+        left: -20vmax;
+        top: -15vmax;
+        border-radius: 42%;
+        animation: spin 18s linear infinite;
+      }
+      body::after {
+        left: auto;
+        top: auto;
+        right: -25vmax;
+        bottom: -25vmax;
+        animation-duration: 26s;
+      }
+      main {
+        max-width: 760px;
+        margin: auto;
+        padding: 14px;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 9vw, 3.6rem);
+        line-height: 1;
+        margin: 10px 0;
+        font-weight: 800;
+        text-shadow: 0 5px 0 #0004;
+      }
+      .card {
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 20px;
+        padding: 16px;
+        margin: 12px 0;
+        box-shadow: 0 7px 0 #0004;
+        animation: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 6px 0;
+        line-height: 1.2;
+      }
+      button,
+      .btn {
+        font:
+          800 1.15rem "Baloo 2",
+          system-ui,
+          sans-serif;
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 20px;
+        color: #fff;
+        background: #23104f;
+        box-shadow: 0 6px 0 #0005;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin: 6px 3px;
+      }
+      button:active:not(:disabled) {
+        transform: translateY(5px);
+        box-shadow: none;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .big {
+        width: 100%;
+        font-size: 1.6rem;
+        background: #ff4f8b;
+      }
+      .small {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+      }
+      input,
+      select {
+        font:
+          600 1.2rem "Baloo 2",
+          system-ui,
+          sans-serif;
+        width: 100%;
+        padding: 12px;
+        margin: 6px 0;
+        border-radius: 12px;
+        border: 3px solid #a99bd0;
+        background: var(--card);
+        color: var(--ink);
+        text-align: center;
+      }
+      .clock {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+      .clock b {
+        background: #23104f;
+        color: #fff;
+        border-radius: 14px;
+        min-width: 82px;
+        font-size: 2.4rem;
+        padding: 4px;
+      }
+      .clock small {
+        display: block;
+        font-size: 0.8rem;
+      }
+      .urgent b {
+        background: #ff4f8b;
+        animation: beat 0.5s infinite alternate;
+      }
+      .drop {
+        width: 120px;
+        animation: hop 0.9s infinite ease-in-out;
+      }
+      .sad {
+        animation: shake 0.4s 3;
+        filter: grayscale(0.6);
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .ring {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        font-weight: 800;
+        background: #7b3ff2;
+        border: 6px solid #fff;
+        flex: none;
+      }
+      .bar {
+        height: 14px;
+        background: #0004;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: #ffd23f;
+      }
+      .ans {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .ans button {
+        min-height: 128px;
+        margin: 0;
+        font-size: 1.3rem;
+        animation: pop 0.5s backwards;
+      }
+      .ans span {
+        display: block;
+        font-size: 2.2rem;
+        line-height: 1;
+      }
+      .ans button:disabled {
+        opacity: 0.3;
+      }
+      .ans button.pick,
+      .ans button.right {
+        opacity: 1;
+        outline: 5px solid #fff;
+      }
+      .ans button.right {
+        animation: beat 0.35s 4 alternate;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 10px 16px;
+        margin: 9px 0;
+        font-size: 1.3rem;
+        animation: slide 0.5s backwards;
+      }
+      .row.me {
+        background: #ffd23f;
+        color: #23104f;
+      }
+      .chip {
+        display: inline-block;
+        background: #fff;
+        color: #23104f;
+        border-radius: 10px;
+        padding: 6px 14px;
+        margin: 5px;
+        animation: pop 0.4s backwards;
+      }
+      .podium {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        min-height: 320px;
+        margin: 10px 0;
+      }
+      .podium > div {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        animation: pop 0.6s backwards;
+      }
+      .podium i {
+        display: flex;
+        justify-content: center;
+        padding-top: 10px;
+        font-style: normal;
+        font-size: 3rem;
+        font-weight: 800;
+        border-radius: 14px 14px 0 0;
+        box-shadow: inset 0 8px 0 #fff5;
+      }
+      .confetti {
+        position: fixed;
+        top: -20px;
+        width: 10px;
+        height: 18px;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      img {
+        max-width: 100%;
+        border-radius: 14px;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.4);
+          opacity: 0;
+        }
+      }
+      @keyframes slide {
+        from {
+          transform: translateX(-60px);
+          opacity: 0;
+        }
+      }
+      @keyframes hop {
+        50% {
+          transform: translateY(-16px) scale(0.95, 1.06);
+        }
+      }
+      @keyframes beat {
+        to {
+          transform: scale(1.07);
+        }
+      }
+      @keyframes shake {
+        25% {
+          transform: translateX(-12px);
+        }
+        75% {
+          transform: translateX(12px);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        body::before,
+        body::after {
+          animation: none !important;
+        }
+      }
+      body.calm::before,
+      body.calm::after {
+        animation: none;
+      }
+      .calm .card {
+        animation: none;
+      }
+      .stage {
+        background: radial-gradient(circle at 50% 100%, #3a2a78, #07031a 70%) fixed;
+      }
+      .stage::before,
+      .stage::after {
+        display: none;
+      }
+      .beam {
+        position: fixed;
+        top: -5vh;
+        width: 46vw;
+        height: 110vh;
+        left: -8vw;
+        pointer-events: none;
+        background: linear-gradient(#fff9, #fff1);
+        clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+        transform-origin: top;
+        animation: sweep 2.2s ease-in-out infinite alternate;
+        mix-blend-mode: screen;
+        opacity: 0.5;
+      }
+      .beam.r {
+        left: auto;
+        right: -8vw;
+        animation-delay: -1.6s;
+        background: linear-gradient(#ffd23fcc, #ffd23f11);
+      }
+      .beam.lock {
+        left: 27vw;
+        right: auto;
+        animation: none;
+        transition: left 1s;
+        opacity: 0.65;
+      }
+      @keyframes sweep {
+        from {
+          transform: rotate(32deg);
+        }
+        to {
+          transform: rotate(-32deg);
+        }
+      }
+      .podium > div {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: 0.7s cubic-bezier(0.2, 1.5, 0.4, 1);
+        animation: none;
+      }
+      .podium > div.on {
+        opacity: 1;
+        transform: none;
+      }
+      #say {
+        font-size: 1.8rem;
+        min-height: 2.4em;
+      }
+      .stat {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+        height: 150px;
+        margin: 8px 0;
+      }
+      .stat div {
+        flex: 1;
+        font-size: 1.3rem;
+      }
+      .stat i {
+        display: block;
+        border-radius: 8px 8px 0 0;
+        transition: height 0.8s;
+      }
+      main {
+        padding-bottom: 90px;
+      }
+      #gear,
+      #panel {
+        position: fixed;
+        right: 12px;
+        z-index: 20;
+      }
+      #gear {
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        margin: 0;
+        font-size: 1rem;
+      }
+      #panel {
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #panel[hidden] {
+        display: none;
+      }
+      .avs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 6px 0 12px;
+      }
+      .avs button {
+        font-size: 2rem;
+        margin: 0;
+        padding: 6px;
+        background: #8883;
+      }
+      .avs button[aria-pressed="true"] {
+        background: #ffd23f;
+        outline: 4px solid #7b3ff2;
+      }
+      .hero {
+        font-size: 7rem;
+        animation: hop 0.9s infinite;
+      }
+      #pageLoader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 22px;
+        background: var(--dark, #0c273a);
+        visibility: hidden;
+        transform: translateY(100%);
+      }
+      #pageLoader img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+      }
+      #pageLoader i {
+        display: block;
+        width: 120px;
+        height: 3px;
+        background: var(--accent, #ffc348);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      #pageLoader.in,
+      #pageLoader.out {
+        visibility: visible;
+        transition:
+          transform 0.7s cubic-bezier(0.76, 0, 0.24, 1),
+          border-radius 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      #pageLoader.from {
+        visibility: visible;
+        border-radius: 50% 50% 0 0/18% 18% 0 0;
+      }
+      #pageLoader.in {
+        transform: none;
+        border-radius: 0;
+      }
+      #pageLoader.out {
+        transform: translateY(-100%);
+        border-radius: 0 0 50% 50%/0 0 18% 18%;
+      }
+      #pageLoader.in i,
+      #pageLoader.out i {
+        transform: scaleX(1);
+        transition: transform 0.6s ease 0.35s;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script src="../script.js"></script>
+  </body>
+</html>

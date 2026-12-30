@@ -5,13 +5,14 @@
   --accent: #ffc348;
   --line: #d9ddd8;
   --pad: clamp(22px, 5.5vw, 88px);
-  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .js-motion .reveal {
   opacity: 0;
-  transition: transform 1s var(--ease),
-    opacity .85s ease;
+  transition:
+    transform 1s var(--ease),
+    opacity 0.85s ease;
   transition-delay: var(--delay, 0s);
   transform: translateY(45px);
 }
@@ -34,7 +35,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, :before, :after {
+  *,
+  :before,
+  :after {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
@@ -62,11 +65,13 @@
   left: -16px;
 }
 
-.nav-dropdown > .nav-menu, .nav-submenu > .nav-menu {
+.nav-dropdown > .nav-menu,
+.nav-submenu > .nav-menu {
   display: none;
 }
 
-.nav-dropdown[open] > .nav-menu, .nav-submenu[open] > .nav-menu {
+.nav-dropdown[open] > .nav-menu,
+.nav-submenu[open] > .nav-menu {
   display: grid;
 }
 
@@ -90,4 +95,54 @@
   margin-right: 5px;
   left: auto;
   right: 100%;
+}
+
+#pageLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  background: var(--dark, #0c273a);
+  visibility: hidden;
+  transform: translateY(100%);
+}
+#pageLoader img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+#pageLoader i {
+  display: block;
+  width: 120px;
+  height: 3px;
+  background: var(--accent, #ffc348);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+#pageLoader.in,
+#pageLoader.out {
+  visibility: visible;
+  transition:
+    transform 0.7s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+}
+#pageLoader.from {
+  visibility: visible;
+  border-radius: 50% 50% 0 0/18% 18% 0 0;
+}
+#pageLoader.in {
+  transform: none;
+  border-radius: 0;
+}
+#pageLoader.out {
+  transform: translateY(-100%);
+  border-radius: 0 0 50% 50%/0 0 18% 18%;
+}
+#pageLoader.in i,
+#pageLoader.out i {
+  transform: scaleX(1);
+  transition: transform 0.6s ease 0.35s;
 }
